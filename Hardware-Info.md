@@ -1,3 +1,21 @@
+# preloader info
+
+from [MTK-bypass](https://github.com/MTK-bypass/bypass_utility). Device does not crash to brom.
+
+```
+Waiting for device
+Found device = 0e8d:2000
+Device hw code: 0x699
+Device hw sub code: 0x8a00
+Device hw version: 0xcb00
+Device sw version: 0x2
+Device secure boot: True
+Device serial link authorization: True
+Device download agent authorization: True
+Found device in preloader mode, trying to crash...
+status is 7024
+```
+
 # /proc/cpuinfo
 
 ```
