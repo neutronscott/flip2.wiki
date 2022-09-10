@@ -1,0 +1,271 @@
+# /proc/cpuinfo
+
+```
+Processor       : ARMv7 Processor rev 4 (v7l)
+model name      : ARMv7 Processor rev 4 (v7l)
+BogoMIPS        : 28.64
+Features        : half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae evtstrm aes pmull sha1 sha2 crc32
+CPU implementer : 0x41
+CPU architecture: 7
+CPU variant     : 0x0
+CPU part        : 0xd03
+CPU revision    : 4
+
+Hardware        : MT6739CH
+Revision        : 0000
+Serial          : 0000000000000000
+```
+
+# MMC Partition Layout
+<details>
+
+```
+Disk /dev/block/mmcblk0: 15269888 sectors, 7.3 GiB
+Sector size (logical/physical): 512/512 bytes
+Disk identifier (GUID): 00000000-0000-0000-0000-000000000000
+Partition table holds up to 128 entries
+Main partition table begins at sector 2 and ends at sector 33
+First usable sector is 34, last usable sector is 15269854
+Partitions will be aligned on 64-sector boundaries
+Total free space is 61 sectors (30.5 KiB)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1              64           16383   8.0 MiB     0700  proinfo
+   2           16384           26623   5.0 MiB     0700  nvram
+   3           26624           26751   64.0 KiB    0700  loader_ext1
+   4           26752           26879   64.0 KiB    0700  loader_ext2
+   5           26880           32767   2.9 MiB     0700  swversion
+   6           32768          131071   48.0 MiB    0700  persist
+   7          131072          147455   8.0 MiB     0700  oembin
+   8          147456          208895   30.0 MiB    0700  oempersist
+   9          208896          249855   20.0 MiB    0700  otapkg
+  10          249856          251903   1024.0 KiB  0700  boot_para
+  11          251904          301055   24.0 MiB    0700  recovery
+  12          301056          302079   512.0 KiB   0700  para
+  13          302080          343039   20.0 MiB    0700  expdb
+  14          343040          345087   1024.0 KiB  0700  frp
+  15          345088          361471   8.0 MiB     0700  nvcfg
+  16          361472          427007   32.0 MiB    0700  nvdata
+  17          427008          492543   32.0 MiB    0700  metadata
+  18          492544          508927   8.0 MiB     0700  protect1
+  19          508928          525311   8.0 MiB     0700  protect2
+  20          525312          573439   23.5 MiB    0700  md_udc
+  21          573440          589823   8.0 MiB     0700  seccfg
+  22          589824          593919   2.0 MiB     0700  sec1
+  23          593920          594943   512.0 KiB   0700  efuse
+  24          594944          726015   64.0 MiB    0700  md1img
+  25          726016          758783   16.0 MiB    0700  md1dsp
+  26          758784          760831   1024.0 KiB  0700  spmfw
+  27          760832          762879   1024.0 KiB  0700  mcupmfw
+  28          762880          795647   16.0 MiB    0700  gz1
+  29          795648          828415   16.0 MiB    0700  gz2
+  30          828416          832511   2.0 MiB     0700  lk
+  31          832512          836607   2.0 MiB     0700  lk2
+  32          836608          885759   24.0 MiB    0700  boot
+  33          885760         1016831   64.0 MiB    0700  vendor_boot
+  34         1016832         1033215   8.0 MiB     0700  logo
+  35         1033216         1049599   8.0 MiB     0700  dtbo
+  36         1049600         1051647   1024.0 KiB  0700  vbmeta
+  37         1051648         1053695   1024.0 KiB  0700  vbmeta_system
+  38         1053696         1055743   1024.0 KiB  0700  vbmeta_vendor
+  39         1055744         1061887   3.0 MiB     0700  tee1
+  40         1061888         1081343   9.5 MiB     0700  tee2
+  41         1081344         5275647   2.0 GiB     0700  super
+  42         5275648         5505023   112.0 MiB   0700  cache
+  43         5505024        15148991   4.6 GiB     0700  userdata
+  44        15148992        15237055   43.0 MiB    0700  otp
+  45        15237056        15269823   16.0 MiB    0700  flashinfo
+```
+</details>
+
+# MMC Write Protection Groups
+
+<details>
+
+```
+Write Protect Group size in blocks/bytes: 16384/8388608
+Write Protect Groups 0-1 (Blocks 0-32767), Power-on Write Protection
+Write Protect Groups 2-35 (Blocks 32768-589823), No Write Protection
+Write Protect Groups 36-321 (Blocks 589824-5275647), Power-on Write Protection
+Write Protect Groups 322-924 (Blocks 5275648-15155199), No Write Protection
+Write Protect Groups 925-925 (Blocks 15155200-15171583), Permanent Write Protection
+Write Protect Groups 926-931 (Blocks 15171584-15269887), No Write Protection
+```
+</details>
+
+# super partition layout
+
+<details>
+  
+  ```
+  Slot 0:
+Metadata version: 10.0
+Metadata size: 516 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 2
+Header flags: none
+Partition table:
+------------------------
+  Name: product
+  Group: main
+  Attributes: readonly
+  Extents:
+    0 .. 158583 linear super 2048
+------------------------
+  Name: vendor
+  Group: main
+  Attributes: readonly
+  Extents:
+    0 .. 405167 linear super 161792
+------------------------
+  Name: system
+  Group: main
+  Attributes: readonly
+  Extents:
+    0 .. 2466943 linear super 567296
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 160632: product (158584 sectors)
+super: 161792 .. 566960: vendor (405168 sectors)
+super: 567296 .. 3034240: system (2466944 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 2147483648 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: main
+  Maximum size: 2145386496 bytes
+  Flags: none
+------------------------
+```
+</details>
+
+# input devices
+
+<details>
+  
+```
+Event Hub State:
+  BuiltInKeyboardId: 4
+  Devices:
+    -1: Virtual
+      Classes: 0x40000023
+      Path: <virtual>
+      Enabled: true
+      Descriptor: a718a782d34bc767f4689c232d64d527998ea7fd
+      Location:
+      ControllerNumber: 0
+      UniqueId: <virtual>
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Virtual.kcm
+      ConfigurationFile:
+      HaveKeyboardLayoutOverlay: false
+      VideoDevice: <none>
+    1: ACCDET
+      Classes: 0x00000081
+      Path: /dev/input/event0
+      Enabled: true
+      Descriptor: 1c78f7e0d16d4dbc8d3ab93943523f379203f90b
+      Location:
+      ControllerNumber: 0
+      UniqueId:
+      Identifier: bus=0x0019, vendor=0x0000, product=0x0000, version=0x0000
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile:
+      HaveKeyboardLayoutOverlay: false
+      VideoDevice: <none>
+    2: gpio_keys
+      Classes: 0x00000001
+      Path: /dev/input/event3
+      Enabled: true
+      Descriptor: 485d69228e24f5e46da1598745890b214130dbc4
+      Location: gpio-keys/input0
+      ControllerNumber: 0
+      UniqueId:
+      Identifier: bus=0x0019, vendor=0x0001, product=0x0001, version=0x0100
+      KeyLayoutFile: /system/usr/keylayout/gpio_keys.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile:
+      HaveKeyboardLayoutOverlay: false
+      VideoDevice: <none>
+    3: mtk-kpd
+      Classes: 0x00000001
+      Path: /dev/input/event1
+      Enabled: true
+      Descriptor: f0d2e427e7a05eb6d316f5e14800c5ac7b6aee79
+      Location:
+      ControllerNumber: 0
+      UniqueId:
+      Identifier: bus=0x0019, vendor=0x2454, product=0x6500, version=0x0010
+      KeyLayoutFile: /system/usr/keylayout/mtk-kpd.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile:
+      HaveKeyboardLayoutOverlay: false
+      VideoDevice: <none>
+    4: matrix-keypad (aka device 0 - built-in keyboard)
+      Classes: 0x00000021
+      Path: /dev/input/event2
+      Enabled: true
+      Descriptor: b6451db489e135ebd47fcf80eb6a5dc913c7cf38
+      Location:
+      ControllerNumber: 0
+      UniqueId:
+      Identifier: bus=0x0018, vendor=0x0000, product=0x0000, version=0x0000
+      KeyLayoutFile: /system/usr/keylayout/matrix-keypad.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile:
+      HaveKeyboardLayoutOverlay: false
+      VideoDevice: <none>
+```
+</details>
+
+# key layout
+
+<details>
+  
+  ```
+gpio_keys.kl      key  252  CLAMSHELL
+mtk-kpd.kl        key  114  VOLUME_DOWN
+mtk-kpd.kl        key  115  VOLUME_UP
+mtk-kpd.kl        key  116  POWER
+mtk-kpd.kl        key  212  QUICK_DIAL
+matrix-keypad.kl  key  2    1
+matrix-keypad.kl  key  3    2
+matrix-keypad.kl  key  4    3
+matrix-keypad.kl  key  5    4
+matrix-keypad.kl  key  6    5
+matrix-keypad.kl  key  7    6
+matrix-keypad.kl  key  8    7
+matrix-keypad.kl  key  9    8
+matrix-keypad.kl  key  10   9
+matrix-keypad.kl  key  11   0
+matrix-keypad.kl  key  139  SOFT_LEFT
+matrix-keypad.kl  key  48   SOFT_RIGHT
+matrix-keypad.kl  key  103  DPAD_UP
+matrix-keypad.kl  key  108  DPAD_DOWN
+matrix-keypad.kl  key  105  DPAD_LEFT
+matrix-keypad.kl  key  106  DPAD_RIGHT
+matrix-keypad.kl  key  158  BACK
+matrix-keypad.kl  key  28   DPAD_CENTER
+matrix-keypad.kl  key  522  STAR
+matrix-keypad.kl  key  523  POUND
+matrix-keypad.kl  key  231  CALL
+matrix-keypad.kl  key  30   MESSENGER
+matrix-keypad.kl  key  138  FAVORITE_CONTACTS
+matrix-keypad.kl  key  59   SPEAKER
+```
+
+**Where is the speaker button...?**
+</details>
