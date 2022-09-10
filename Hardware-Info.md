@@ -16,6 +16,132 @@ Found device in preloader mode, trying to crash...
 status is 7024
 ```
 
+# fastboot getvar all
+
+<details>
+
+```
+(bootloader) max-download-size: 0x8000000
+(bootloader) variant:
+(bootloader) logical-block-size: 0x200
+(bootloader) erase-block-size: 0x80000
+(bootloader) hw-revision: cb00
+(bootloader) battery-soc-ok: yes
+(bootloader) battery-voltage: 4295mV
+(bootloader) partition-size:sgpt: 8000
+(bootloader) partition-type:sgpt: raw data
+(bootloader) partition-size:flashinfo: 1000000
+(bootloader) partition-type:flashinfo: raw data
+(bootloader) partition-size:otp: 2b00000
+(bootloader) partition-type:otp: raw data
+(bootloader) partition-size:userdata: 1264f8000
+(bootloader) partition-type:userdata: f2fs
+(bootloader) partition-size:cache: 7000000
+(bootloader) partition-type:cache: ext4
+(bootloader) partition-size:super: 80000000
+(bootloader) partition-type:super: raw data
+(bootloader) partition-size:tee2: 980000
+(bootloader) partition-type:tee2: raw data
+(bootloader) partition-size:tee1: 300000
+(bootloader) partition-type:tee1: raw data
+(bootloader) partition-size:vbmeta_vendor: 100000
+(bootloader) partition-type:vbmeta_vendor: raw data
+(bootloader) partition-size:vbmeta_system: 100000
+(bootloader) partition-type:vbmeta_system: raw data
+(bootloader) partition-size:vbmeta: 100000
+(bootloader) partition-type:vbmeta: raw data
+(bootloader) partition-size:dtbo: 800000
+(bootloader) partition-type:dtbo: raw data
+(bootloader) partition-size:logo: 800000
+(bootloader) partition-type:logo: raw data
+(bootloader) partition-size:vendor_boot: 4000000
+(bootloader) partition-type:vendor_boot: raw data
+(bootloader) partition-size:boot: 1800000
+(bootloader) partition-type:boot: raw data
+(bootloader) partition-size:lk2: 200000
+(bootloader) partition-type:lk2: raw data
+(bootloader) partition-size:lk: 200000
+(bootloader) partition-type:lk: raw data
+(bootloader) partition-size:gz2: 1000000
+(bootloader) partition-type:gz2: raw data
+(bootloader) partition-size:gz1: 1000000
+(bootloader) partition-type:gz1: raw data
+(bootloader) partition-size:mcupmfw: 100000
+(bootloader) partition-type:mcupmfw: raw data
+(bootloader) partition-size:spmfw: 100000
+(bootloader) partition-type:spmfw: raw data
+(bootloader) partition-size:md1dsp: 1000000
+(bootloader) partition-type:md1dsp: raw data
+(bootloader) partition-size:md1img: 4000000
+(bootloader) partition-type:md1img: raw data
+(bootloader) partition-size:efuse: 80000
+(bootloader) partition-type:efuse: raw data
+(bootloader) partition-size:sec1: 200000
+(bootloader) partition-type:sec1: raw data
+(bootloader) partition-size:seccfg: 800000
+(bootloader) partition-type:seccfg: raw data
+(bootloader) partition-size:md_udc: 1780000
+(bootloader) partition-type:md_udc: ext4
+(bootloader) partition-size:protect2: 800000
+(bootloader) partition-type:protect2: ext4
+(bootloader) partition-size:protect1: 800000
+(bootloader) partition-type:protect1: ext4
+(bootloader) partition-size:metadata: 2000000
+(bootloader) partition-type:metadata: raw data
+(bootloader) partition-size:nvdata: 2000000
+(bootloader) partition-type:nvdata: ext4
+(bootloader) partition-size:nvcfg: 800000
+(bootloader) partition-type:nvcfg: ext4
+(bootloader) partition-size:frp: 100000
+(bootloader) partition-type:frp: raw data
+(bootloader) partition-size:expdb: 1400000
+(bootloader) partition-type:expdb: raw data
+(bootloader) partition-size:para: 80000
+(bootloader) partition-type:para: raw data
+(bootloader) partition-size:recovery: 1800000
+(bootloader) partition-type:recovery: raw data
+(bootloader) partition-size:boot_para: 100000
+(bootloader) partition-type:boot_para: raw data
+(bootloader) partition-size:otapkg: 1400000
+(bootloader) partition-type:otapkg: ext4
+(bootloader) partition-size:oempersist: 1e00000
+(bootloader) partition-type:oempersist: ext4
+(bootloader) partition-size:oembin: 800000
+(bootloader) partition-type:oembin: ext4
+(bootloader) partition-size:persist: 3000000
+(bootloader) partition-type:persist: ext4
+(bootloader) partition-size:swversion: 2e0000
+(bootloader) partition-type:swversion: raw data
+(bootloader) partition-size:loader_ext2: 10000
+(bootloader) partition-type:loader_ext2: raw data
+(bootloader) partition-size:loader_ext1: 10000
+(bootloader) partition-type:loader_ext1: raw data
+(bootloader) partition-size:nvram: 500000
+(bootloader) partition-type:nvram: raw data
+(bootloader) partition-size:proinfo: 7f8000
+(bootloader) partition-type:proinfo: raw data
+(bootloader) partition-size:pgpt: 8000
+(bootloader) partition-type:pgpt: raw data
+(bootloader) partition-size:preloader: 40000
+(bootloader) partition-type:preloader: raw data
+(bootloader) serialno: 4PPZMJ69IRRSKB6H
+(bootloader) off-mode-charge: 1
+(bootloader) warranty: no
+(bootloader) unlocked: yes
+(bootloader) secure: no
+(bootloader) kernel: lk
+(bootloader) product: gflip6
+(bootloader) is-userspace: no
+(bootloader) slot-count: 0
+(bootloader) version-baseband: MOLY.LR12A.R3.MP.V179.5.P11
+(bootloader) version-bootloader: gflip6-38928b3-20220304182100-202203152
+(bootloader) version-preloader:
+(bootloader) version: 0.5
+all: Done!!
+Finished. Total time: 0.292s
+```
+</details>
+
 # /proc/cpuinfo
 
 ```
