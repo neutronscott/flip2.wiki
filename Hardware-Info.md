@@ -294,6 +294,200 @@ Group table:
 ```
 </details>
 
+# vbmeta info
+
+<details>
+  <summary>vbmeta</summary>
+
+```
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     320 bytes
+Auxiliary Block:          2752 bytes
+Public key (sha1):        fb86b6a7475f8ae82ee4f731a1c8e86ee27a3399
+Algorithm:                SHA256_RSA2048
+Rollback Index:           2
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.1.0'
+Descriptors:
+    Chain Partition descriptor:
+      Partition Name:          boot
+      Rollback Index Location: 3
+      Public key (sha1):       090c5e80cc8d61dc5378625c74af4daa2033ab23
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_system
+      Rollback Index Location: 2
+      Public key (sha1):       8c5586ce094272bc59ede02e91e6d3132dab523d
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_vendor
+      Rollback Index Location: 4
+      Public key (sha1):       3b11d91d311f5eb26cd538705f88dcad85da9d9d
+    Prop: com.android.build.dtbo.fingerprint -> 'TCL/T408DL/Gflip6_TF:11/RP1A.200720.011/KEE7:user/release-keys'
+    Hash descriptor:
+      Image Size:            53964 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        dtbo
+      Salt:                  c83987f11437da6abe42c27f0f93c4c6d501d8c68cfe6ed1820c5f484a51a3fc
+      Digest:                00d78e0a2e99189cf563fd21b2db631cdc1baab0c0cf66eb4a679f4b00c1505c
+      Flags:                 0
+```
+</details>
+<details>
+  <summary>vbmeta_system</summary>
+
+```
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     320 bytes
+Auxiliary Block:          1664 bytes
+Public key (sha1):        8c5586ce094272bc59ede02e91e6d3132dab523d
+Algorithm:                SHA256_RSA2048
+Rollback Index:           2
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.1.0'
+Descriptors:
+    Prop: com.android.build.system.fingerprint -> 'TCL/T408DL/Gflip6_TF:11/RP1A.200720.011/KEE7:user/release-keys'
+    Prop: com.android.build.system.os_version -> '11'
+    Prop: com.android.build.system.security_patch -> '2021-09-05'
+    Prop: com.android.build.product.fingerprint -> 'TCL/T408DL/Gflip6_TF:11/RP1A.200720.011/KEE7:user/release-keys'
+    Prop: com.android.build.product.os_version -> '11'
+    Prop: com.android.build.product.security_patch -> '2021-09-05'
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            79826944 bytes
+      Tree Offset:           79826944
+      Tree Size:             638976 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            80465920
+      FEC size:              638976 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        product
+      Salt:                  0bc79aa78b8e9fad8b1d848cfab2af66d1f6d1036e1a3ee2048df5997fd123f3
+      Root Digest:           34c6629a5317551570027cacc3fb2f3141083a6fb14d426725ba9bc7fa241750
+      Flags:                 0
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            1243062272 bytes
+      Tree Offset:           1243062272
+      Tree Size:             9793536 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            1252855808
+      FEC size:              9904128 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system
+      Salt:                  d4bf80951e85766297fa3a6e33a425617b8386bd3f10c484feec823ed8e1bb09
+      Root Digest:           0756f015c5a0f1ac28e0ada2f160becc37c157e22012fc4b9a45c06b846fcd8b
+      Flags:                 0
+```
+</details>
+<details>
+  <summary>vbmeta_vendor</summary>
+
+```
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     320 bytes
+Auxiliary Block:          1088 bytes
+Public key (sha1):        3b11d91d311f5eb26cd538705f88dcad85da9d9d
+Algorithm:                SHA256_RSA2048
+Rollback Index:           2
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.1.0'
+Descriptors:
+    Prop: com.android.build.vendor.fingerprint -> 'TCL/T408DL/Gflip6_TF:11/RP1A.200720.011/KEE7:user/release-keys'
+    Prop: com.android.build.vendor.os_version -> '11'
+    Prop: com.android.build.vendor.security_patch -> '2021-09-05'
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            204083200 bytes
+      Tree Offset:           204083200
+      Tree Size:             1617920 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            205701120
+      FEC size:              1630208 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        vendor
+      Salt:                  a29aed9494169872d1d8da98b26cb02cc34fa6889f0143e4e5bbc709c64ec3e4
+      Root Digest:           222cd00119fbe739f81aab0a2dc092d16d268dfe8d7270d347e24b08de73b319
+      Flags:                 0
+```
+</details>
+<details>
+  <summary>recovery</summary>
+
+```
+Footer version:           1.0
+Image size:               25165824 bytes
+Original image size:      15650816 bytes
+VBMeta offset:            15650816
+VBMeta size:              1472 bytes
+--
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     320 bytes
+Auxiliary Block:          896 bytes
+Public key (sha1):        0decd6779dab1f9ba3cc1f58c2097efd7fce34a6
+Algorithm:                SHA256_RSA2048
+Rollback Index:           2
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.1.0'
+Descriptors:
+    Hash descriptor:
+      Image Size:            15650816 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        recovery
+      Salt:                  68b533368c668a25534e34acc870a736ee49639f9fb716771d32b4988e7cd57d
+      Digest:                87fb02ef69b5448b81a03cef8b1c670e2849f2928a930d9530572794ceb86bd3
+      Flags:                 0
+    Prop: com.android.build.recovery.fingerprint -> 'TCL/T408DL/Gflip6_TF:11/RP1A.200720.011/KEE7:user/release-keys'
+```
+</details>
+<details>
+  <summary>neutron.img</summary>
+
+This is the modified boot.img captured from an OTA update
+
+```
+Footer version:           1.0
+Image size:               25165824 bytes
+Original image size:      9129984 bytes
+VBMeta offset:            9129984
+VBMeta size:              1600 bytes
+--
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     320 bytes
+Auxiliary Block:          1024 bytes
+Public key (sha1):        b7e7220dc3459af3f6dd0a678cfa83c2891b7f63
+Algorithm:                SHA256_RSA2048
+Rollback Index:           2
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.1.0'
+Descriptors:
+    Hash descriptor:
+      Image Size:            8896512 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        boot
+      Salt:                  1e502e6723b4f5fd8e7c528b652caed17dbdcab9d2449e3e02359198afee149d
+      Digest:                88e334eeb3111ba7afd81a67d2ef7261cdc5be2fe63fbf0c10dbe81b9e54b7d2
+      Flags:                 0
+    Prop: com.android.build.boot.fingerprint -> 'TCL/4058R/Gflip6_ATT:11/RP1A.200720.011/NH6B:user/release-keys'
+    Prop: com.android.build.boot.os_version -> '11'
+    Prop: com.android.build.boot.security_patch -> '2019-06-06'
+```
+</details>
+
 # input devices
 
 <details>
