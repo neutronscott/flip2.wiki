@@ -20,9 +20,9 @@ which explains why I spent a year trying to fix up a 31 year old car (And almost
 - fastboot flashing unlock
 - fastboot flash boot neutron.img
 - fastboot reboot
-- Menu > Settings > Phone Settings > Key shortcuts
-- Change left or right key to Magisk and select Save (If not an option, reboot once more)
-- Launch Magisk, download full version, setup Key shortcut again, launch Magis and allow to reboot.
+- Dial `*#*#217703#*#*` to bring up list of apps
+- Launch Magisk (stub downloader) and download full version.
+- Launch Magisk (Press down for recent apps) and allow to reboot.
 
 To remove write protection on emmc partitions in normal boot run `/vendor/bin/write_protect 0`
 </details>
