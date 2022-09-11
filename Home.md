@@ -31,6 +31,7 @@ To remove write protection on emmc partitions in normal boot run `/vendor/bin/wr
 
 ## Secret Codes 
 - Enable adb: `*#*#DEBUG#*#*` (`*#*#33284#*#*`)
+- Launcher list all apps: `*#*#217703#*#*`
 - barometer calibration: `*#*#1013#*#*`
 - carrier choose: `*#*#22384#*#*`
 - testing settings `*#*#73884647#*#*` (Seems to do nothing unless on a particular network?)
