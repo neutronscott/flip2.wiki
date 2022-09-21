@@ -33,7 +33,7 @@ Modified recovery image: https://scottn.us/downloads/recovery2.img
 
 Added utilities: su, busybox, e2fsck, tune2fs, dmctl, lpp
 
-Android recovery skips setting up super. For this reason I made `lpp` which is modified from https://github.com/tchebb/parse-android-dynparts to parse the super metadata into dmctl commands (vs dmsetup). You can use it like this:
+Android recovery skips setting up super. For this reason I made `lpp` which is a modified version of [parse-android-dynparts](https://github.com/tchebb/parse-android-dynparts) to parse the super metadata into dmctl commands (vs dmsetup). You can use it like this:
 
 ```
 $ su
