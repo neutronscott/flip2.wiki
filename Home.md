@@ -33,6 +33,27 @@ Modified recovery image: https://scottn.us/downloads/recovery2.img
 
 Added utilities: su, busybox, e2fsck, tune2fs, dmctl, lpp
 
+## Faster flashing!
+
+You should be able to flash super in about **1.5 minutes instead of 35**. First set the device file as world writable since adbd is not running as root.
+
+```
+C:\Users\m\Downloads>adb shell readlink /dev/block/by-name/super
+/dev/block/mmcblk0p41
+
+C:\Users\m\Downloads>adb shell su -c chmod a+rw /dev/block/mmcblk0p41
+
+C:\Users\m\Downloads>adb shell ls -l /dev/block/mmcblk0p41
+brw-rw-rw- 1 root root 259,   9 2022-09-21 06:53 /dev/block/mmcblk0p41
+
+C:\Users\m\Downloads>adb push super.img /dev/block/mmcblk0p41
+super.img: 1 file pushed, 0 skipped. 25.7 MB/s (2147483648 bytes in 79.621s)
+```
+
+Then about another 20 sec for it to flush the RAM to the eMMC. 1m27s.
+
+## Modify logical partitions in super
+
 Android recovery skips setting up super. For this reason I made `lpp` which is a modified version of [parse-android-dynparts](https://github.com/tchebb/parse-android-dynparts) to parse the super metadata into dmctl commands (vs dmsetup). You can use it like this:
 
 ```
@@ -50,23 +71,6 @@ lrwxrwxrwx 1 root root  15 2022-09-21 06:39 system -> /dev/block/dm-2
 lrwxrwxrwx 1 root root  15 2022-09-21 06:39 vendor -> /dev/block/dm-1
 # mount /dev/block/mapper/system /mnt/system
 ```
-
-You should be able to flash super in about 1.5 minutes instead of 35. First set the device file as world writable since adbd is not running as root.
-
-```
-C:\Users\m\Downloads>adb shell readlink /dev/block/by-name/super
-/dev/block/mmcblk0p41
-
-C:\Users\m\Downloads>adb shell su -c chmod a+rw /dev/block/mmcblk0p41
-
-C:\Users\m\Downloads>adb shell ls -l /dev/block/mmcblk0p41
-brw-rw-rw- 1 root root 259,   9 2022-09-21 06:53 /dev/block/mmcblk0p41
-
-C:\Users\m\Downloads>adb push super.img /dev/block/mmcblk0p41
-super.img: 1 file pushed, 0 skipped. 25.7 MB/s (2147483648 bytes in 79.621s)
-```
-
-Then about another 20 sec for it to flush the RAM to the eMMC. 1m27s.
 
 # Useful stuff
 
