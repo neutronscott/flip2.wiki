@@ -9,7 +9,7 @@ which explains why I spent a year trying to fix up a 31 year old car (And almost
 - Zelle: scott.nicholas@scottn.us
 - PayPal: https://paypal.me/neutronscott
 
-# Root
+# Root / Enable APK installation
 
 - Magisk v25.2 boot.img: https://scottn.us/downloads/neutron.img
 <details>
@@ -26,6 +26,36 @@ which explains why I spent a year trying to fix up a 31 year old car (And almost
 
 To remove write protection on emmc partitions in normal boot run `/vendor/bin/write_protect 0`
 </details>
+
+# Recovery Image
+
+Modified recovery image: https://scottn.us/downloads/recovery2.img
+
+Added utilities: su, busybox, e2fsck, tune2fs, dmctl, lpp
+
+Android recovery skips setting up super. For this reason I made `lpp` which is modified from https://github.com/tchebb/parse-android-dynparts to parse the super metadata into dmctl commands (vs dmsetup). You can use it like this:
+
+```
+$ su
+# lpp
+dmctl create product linear 0 158584 /dev/block/by-name/super 2048
+dmctl create vendor linear 0 405168 /dev/block/by-name/super 161792
+dmctl create system linear 0 2466944 /dev/block/by-name/super 567296
+# lpp | sh
+# ls -l /dev/block/mapper
+total 0
+drwxr-xr-x 2 root root 100 2022-09-21 06:39 by-uuid
+lrwxrwxrwx 1 root root  15 2022-09-21 06:39 product -> /dev/block/dm-0
+lrwxrwxrwx 1 root root  15 2022-09-21 06:39 system -> /dev/block/dm-2
+lrwxrwxrwx 1 root root  15 2022-09-21 06:39 vendor -> /dev/block/dm-1
+# mount /dev/block/mapper/system /mnt/system
+```
+
+You should be able to flash super in about 5 minutes instead of 35:
+
+```
+C:\Users\m\Documents\flip2\phone4\partitions>adb exec-in "su -c busybox dd of=/dev/block/by-name/super bs=32M" < super.img
+```
 
 # Useful stuff
 
