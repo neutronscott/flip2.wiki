@@ -94,6 +94,7 @@ adb has no key storage setup. setting ro.adb.secure=0 in props allows adb to run
 but then it fails with `shell_service.cpp:380 Could not set SELinux context for subprocess`
 
 2022-09-09 /data/misc/recovery or /cache/recovery may have logs to check once back in normal mode (last_log, last_kmsg, etc)
+2022-09-21 made recovery2.img with su. rather continue hacking adbd to run as root. but eventually will try a proper TWRP port
 
 ## Virtual mouse toggle (Intercept intercepted keys) 
 
