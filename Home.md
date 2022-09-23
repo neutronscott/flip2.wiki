@@ -2,7 +2,7 @@
 I bought this phone during a vacation just to tinker with, thinking it was the KaiOS version with Maps & Assistant.
 I'm a Linux Engineer and have messed with embedded Linux devices but this is my first crack at Android and is a learning experience.
 I've no need for this but I recently lost my project car in an accident and need a hobby. If you feel like donating, please
-do for what work has already been done and phones already bricked. Do understand my attention my drift.
+do for what work has already been done and phones already bricked. Do understand my attention may drift.
 I work on computers all day and sometimes that's enough, which explains why I spent a year trying to fix up a 31 year old car (And almost got away with it! [Before & After](https://scottn.us/before-after.png))
 
 ## Donation addresses
@@ -11,9 +11,16 @@ I work on computers all day and sometimes that's enough, which explains why I sp
 
 # Root / Enable APK installation
 
+## Credits
+- Finding APK unlock: Apps4Flip-Admin ([forum post](https://forums.apps4flip.com/d/596-alcatel-tcl-flip-2-t408dl/84))
+- boot.img with Magisk: Biden2020prez & EnriqueMcquade
+- Fastboot method & using Magisk's overlay.d: darth
+- First to put it all together: me
+
+## Install / files
 - Magisk v25.2 boot.img: https://scottn.us/downloads/neutron.img
 
-This is only slightly modified to allow APK installs. an init.rc is injected that runs `resetprop -n ro.vendor.tct.endurance true` (Credit: Apps4Flip-Admin [forum post](https://forums.apps4flip.com/d/596-alcatel-tcl-flip-2-t408dl/84))
+This is only slightly modified to allow APK installs. an init.rc is injected that runs `resetprop -n ro.vendor.tct.endurance true`
 
 <details>
 
