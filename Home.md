@@ -76,6 +76,35 @@ lrwxrwxrwx 1 root root  15 2022-09-21 06:39 vendor -> /dev/block/dm-1
 # mount /dev/block/mapper/system /mnt/system
 ```
 
+# Virtual mouse toggle & intercepted keys
+
+## Overview
+
+Ready made applications such as Macro Droid can enable/disable the included virtual mouse by changing the global settings or running the command `settings put system keyboard_pointer_enable 1`. The built-in virtual mouse was made for the Chromium browser and has hardcoded borders to keep the pointer out of the top notification area and the bottom key shortcut labels.
+
+One issue with using an accessibility application to trigger on key presses is that the Android framework intercepts most buttons and they
+cannot be detected. To fix this a Magisk module can be made, or edits to the system partition, to replace the keylayout file to rename keys.
+
+## Remapping keys using Magisk module
+
+Making magisk module in adb shell:
+
+```
+Gflip6_TF:/ $ su
+Gflip6_TF:/ # PATH=$(magisk --path)/.magisk/busybox:$PATH
+Gflip6_TF:/ # mkdir -p /data/adb/modules/mymodule && cd $_
+Gflip6_TF:/data/adb/modules/mymodule # vi module.prop
+Gflip6_TF:/data/adb/modules/mymodule # mkdir -p system/usr/keylayout && cd $_
+Gflip6_TF:/data/adb/modules/mymodule/system/usr/keylayout # cp /system/usr/keylayout/mtk-kpd.kl .
+Gflip6_TF:/data/adb/modules/mymodule/system/usr/keylayout # cp /system/usr/keylayout/matrix-keypad.kl .
+Gflip6_TF:/data/adb/modules/mymodule/system/usr/keylayout # vi matrix-keypad.kl
+```
+
+The contents of module.prop is described in the [Magisk Developer Guide](https://topjohnwu.github.io/Magisk/guides.html#moduleprop)
+
+I replaced `key 138 FAVORITE_CONTACTS` with `key 138 FOCUS` which disables the built-in function of the `*` key. (You can also change `QUICK_DIAL`
+in mtk-kpd.kl but I wouldn't touch the volume/power key!) Now that it does nothing we can assign it a function with an accessibility app.
+
 # Useful stuff
 
 ## Secret Codes 
@@ -114,30 +143,6 @@ but then it fails with `shell_service.cpp:380 Could not set SELinux context for 
 
 2022-09-09 /data/misc/recovery or /cache/recovery may have logs to check once back in normal mode (last_log, last_kmsg, etc)
 2022-09-21 made recovery2.img with su. rather have adbd run as root but shifting focus on building a proper TWRP port since this is "good enough"
-
-## Virtual mouse toggle & intercepted keys
-
-Ready made applications such as Macro Droid can enable/disable the included virtual mouse by changing the global settings or running the command `settings put system keyboard_pointer_enable 1`. The built-in virtual mouse was made for the Chromium browser and has hardcoded borders to keep the pointer out of the top notification area and the bottom key shortcut labels.
-
-One issue with using an accessibility application to trigger on key presses is that the Android framework intercepts most buttons and they
-cannot be detected. To fix this a Magisk module can be made, or edits to the system partition, to replace the keylayout file to rename keys.
-
-Making magisk module in adb shell --
-```
-Gflip6_TF:/ $ su
-Gflip6_TF:/ # PATH=$(magisk --path)/.magisk/busybox:$PATH
-Gflip6_TF:/ # mkdir -p /data/adb/modules/mymodule && cd $_
-Gflip6_TF:/data/adb/modules/mymodule # vi module.prop
-Gflip6_TF:/data/adb/modules/mymodule # mkdir -p system/usr/keylayout && cd $_
-Gflip6_TF:/data/adb/modules/mymodule/system/usr/keylayout # cp /system/usr/keylayout/mtk-kpd.kl .
-Gflip6_TF:/data/adb/modules/mymodule/system/usr/keylayout # cp /system/usr/keylayout/matrix-keypad.kl .
-Gflip6_TF:/data/adb/modules/mymodule/system/usr/keylayout # vi matrix-keypad.kl
-```
-
-The contents of module.prop is described in the [Magisk Developer Guide](https://topjohnwu.github.io/Magisk/guides.html#moduleprop)
-
-I replaced `key 138 FAVORITE_CONTACTS` with `key 138 FOCUS` which disables the built-in function of the `*` key. (You can also change `QUICK_DIAL`
-in mtk-kpd.kl but I wouldn't touch the volume/power key!) Now that it does nothing we can assign it a function with an accessibility app.
 
 ## Network unlock
 
