@@ -1,9 +1,9 @@
 # About me
 I bought this phone during a vacation just to tinker with, thinking it was the KaiOS version with Maps & Assistant.
-I'm a Linux Engineer and have messed with one other embedded device. I've no need for this but I recently lost my
-project car in an accident and need a hobby. If you feel like donating, please do for what work has already been done
-and phones already bricked. Do understand my attention my drift. I work on computers all day and sometimes that's enough,
-which explains why I spent a year trying to fix up a 31 year old car (And almost got away with it! [Before & After](https://scottn.us/before-after.png))
+I'm a Linux Engineer and have messed with embedded Linux devices but this is my first crack at Android and is a learning experience.
+I've no need for this but I recently lost my project car in an accident and need a hobby. If you feel like donating, please
+do for what work has already been done and phones already bricked. Do understand my attention my drift.
+I work on computers all day and sometimes that's enough, which explains why I spent a year trying to fix up a 31 year old car (And almost got away with it! [Before & After](https://scottn.us/before-after.png))
 
 ## Donation addresses
 - Zelle: scott.nicholas@scottn.us
@@ -12,6 +12,9 @@ which explains why I spent a year trying to fix up a 31 year old car (And almost
 # Root / Enable APK installation
 
 - Magisk v25.2 boot.img: https://scottn.us/downloads/neutron.img
+
+This is only slightly modified to allow APK installs. an init.rc is injected that runs `resetprop -n ro.vendor.tct.endurance true` (Credit: Apps4Flip-Admin [forum post](https://forums.apps4flip.com/d/596-alcatel-tcl-flip-2-t408dl/84))
+
 <details>
 
 - Download one of the boot img files
@@ -24,7 +27,8 @@ which explains why I spent a year trying to fix up a 31 year old car (And almost
 - Launch Magisk (stub downloader) and download full version.
 - Launch Magisk (Press down for recent apps) and allow to reboot.
 
-To remove write protection on emmc partitions in normal boot run `/vendor/bin/write_protect 0`
+To remove write protection on emmc partitions in normal boot run `/vendor/bin/write_protect 0` and reboot. This disables the Power-On protection
+enforced by the bootloader.
 </details>
 
 # Recovery Image
@@ -86,7 +90,7 @@ lrwxrwxrwx 1 root root  15 2022-09-21 06:39 vendor -> /dev/block/dm-1
 - Enable PackageManager: `resetprop -n ro.vendor.tct.endurance true`
 
 ## Settings
-- Enable virtual mouse: `settings --user 0 put system keyboard_pointer_enable 1`
+- Enable virtual mouse: `settings put system keyboard_pointer_enable 1`
 - Enable developer mode: `settings put global development_settings_enabled 1`
 - Allow hotspot: `settings put global hotspot_entitlement_check_mode 0`
 
@@ -109,16 +113,31 @@ adb has no key storage setup. setting ro.adb.secure=0 in props allows adb to run
 but then it fails with `shell_service.cpp:380 Could not set SELinux context for subprocess`
 
 2022-09-09 /data/misc/recovery or /cache/recovery may have logs to check once back in normal mode (last_log, last_kmsg, etc)
-2022-09-21 made recovery2.img with su. rather continue hacking adbd to run as root. but eventually will try a proper TWRP port
+2022-09-21 made recovery2.img with su. rather have adbd run as root but shifting focus on building a proper TWRP port since this is "good enough"
 
-## Virtual mouse toggle (Intercept intercepted keys) 
+## Virtual mouse toggle & intercepted keys
 
-Need to intercept QuickDial/Messenger/etc keys for our own use (virtual mouse etc).
+Ready made applications such as Macro Droid can enable/disable the included virtual mouse by changing the global settings or running the command `settings put system keyboard_pointer_enable 1`. The built-in virtual mouse was made for the Chromium browser and has hardcoded borders to keep the pointer out of the top notification area and the bottom key shortcut labels.
 
-- DONE: Create custom remap service based off https://github.com/cjg/heud/blob/main/examples/grab-and-map-end.c
-- INPROGRESS: Package it with an apk front end with options and other mods
+One issue with using an accessibility application to trigger on key presses is that the Android framework intercepts most buttons and they
+cannot be detected. To fix this a Magisk module can be made, or edits to the system partition, to replace the keylayout file to rename keys.
 
-2022-09-09 Perhaps can just override keylayout in `/data/system/devices/keylayout/DEVICE_NAME.kl` and have existing apps do this work? Hopefully once the evdev code is mapped to an Android key that is not intercepted, we can stop using our native evdev service.
+Making magisk module in adb shell --
+```
+Gflip6_TF:/ $ su
+Gflip6_TF:/ # PATH=$(magisk --path)/.magisk/busybox:$PATH
+Gflip6_TF:/ # mkdir -p /data/adb/modules/mymodule && cd $_
+Gflip6_TF:/data/adb/modules/mymodule # vi module.prop
+Gflip6_TF:/data/adb/modules/mymodule # mkdir -p system/usr/keylayout && cd $_
+Gflip6_TF:/data/adb/modules/mymodule/system/usr/keylayout # cp /system/usr/keylayout/mtk-kpd.kl .
+Gflip6_TF:/data/adb/modules/mymodule/system/usr/keylayout # cp /system/usr/keylayout/matrix-keypad.kl .
+Gflip6_TF:/data/adb/modules/mymodule/system/usr/keylayout # vi matrix-keypad.kl
+```
+
+The contents of module.prop is described in the [Magisk Developer Guide](https://topjohnwu.github.io/Magisk/guides.html#moduleprop)
+
+I replaced `key 138 FAVORITE_CONTACTS` with `key 138 FOCUS` which disables the built-in function of the `*` key. (You can also change `QUICK_DIAL`
+in mtk-kpd.kl but I wouldn't touch the volume/power key!) Now that it does nothing we can assign it a function with an accessibility app.
 
 ## Network unlock
 
@@ -127,8 +146,6 @@ I have been unsuccessful with using Modem META just as I have been with SP Flash
 
 ## Misc
 
-- What is /sys/fs/pstore
-- Create full scatter file
 - Disable auth in preloader (**DO NOT** overwrite the 2048 byte EMMC_BOOT header - Brick #2)
 - Why some have issues with mount rw
 - Disect changes in firmware upgrade
