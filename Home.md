@@ -5,9 +5,9 @@ I've no need for this but I recently lost my project car in an accident and need
 do for what work has already been done and phones already bricked. Do understand my attention may drift.
 I work on computers all day and sometimes that's enough, which explains why I spent a year trying to fix up a 31 year old car (And almost got away with it! [Before & After](https://scottn.us/before-after.png))
 
-## Donation addresses
-- Zelle: scott.nicholas@scottn.us
-- PayPal: https://paypal.me/neutronscott
+# Support / Questions
+
+I'd ask the folks on the App4Flip forum: [Alcatel TCL Flip 2 (T408DL)](https://forums.apps4flip.com/d/596-alcatel-tcl-flip-2-t408dl). I've mostly quit this already, for now.
 
 # Root / Enable APK installation
 
