@@ -38,13 +38,19 @@ To remove write protection on emmc partitions in normal boot run `/vendor/bin/wr
 enforced by the bootloader.
 </details>
 
+# Fastbootd / Faster Flashing
+
+Fastbootd is available as described in [Moving Fastboot to Userspace](https://source.android.com/docs/core/architecture/bootloader/fastbootd). Untested by myself but I'm told it takes only 2min to flash and is documented to support logical partitions, largely making my recovery modifications obsolete.
+
+Once you enter fastboot, issue a `fastboot reboot fastboot` to be in the linux fastbootd implementation which has a lot more umph!
+
 # Recovery Image
 
 Modified recovery image: https://scottn.us/downloads/recovery2.img
 
 Added utilities: su, busybox, e2fsck, tune2fs, dmctl, lpp
 
-## Faster flashing!
+## Faster flashing! (probably obsolete)
 
 You should be able to flash super in about **1.5 minutes instead of 35**. First set the device file as world writable since adbd is not running as root.
 
