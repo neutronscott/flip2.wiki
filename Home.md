@@ -71,7 +71,7 @@ Then about another 20 sec for it to flush the RAM to the eMMC. 1m27s.
 
 ## Modify logical partitions in super
 
-Android recovery skips setting up super. For this reason I made `lpp` which is a modified version of [parse-android-dynparts](https://github.com/tchebb/parse-android-dynparts) to parse the super metadata into dmctl commands (vs dmsetup). You can use it like this:
+Android recovery skips setting up super. For this reason I made [lpp](http://scottn.us/downloads/lpp.zip) which is a modified version of [parse-android-dynparts](https://github.com/tchebb/parse-android-dynparts) to parse the super metadata into dmctl commands (vs dmsetup). You can use it like this:
 
 ```
 $ su
