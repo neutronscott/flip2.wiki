@@ -1,10 +1,3 @@
-# About me
-I bought this phone during a vacation just to tinker with, thinking it was the KaiOS version with Maps & Assistant.
-I'm a Linux Engineer and have messed with embedded Linux devices but this is my first crack at Android and is a learning experience.
-I've no need for this but I recently lost my project car in an accident and need a hobby. If you feel like donating, please
-do for what work has already been done and phones already bricked. Do understand my attention may drift.
-I work on computers all day and sometimes that's enough, which explains why I spent a year trying to fix up a 31 year old car (And almost got away with it! [Before & After](https://scottn.us/before-after.png))
-
 # Support / Questions
 
 I'd ask the folks on the App4Flip forum: [Alcatel TCL Flip 2 (T408DL)](https://forums.apps4flip.com/d/596-alcatel-tcl-flip-2-t408dl). I've mostly quit this already, for now.
@@ -19,13 +12,15 @@ I'd ask the folks on the App4Flip forum: [Alcatel TCL Flip 2 (T408DL)](https://f
 
 ## Install / files
 - Magisk v25.2 boot.img: https://scottn.us/downloads/neutron.img
+- Bundle of Windows utilities with neutron.img: https://scottn.us/downloads/flip2.zip
 
 This is only slightly modified to allow APK installs. an init.rc is injected that runs `resetprop -n ro.vendor.tct.endurance true`
 
 <details>
 
-- Download one of the boot img files
-- Use [autobooter](https://forums.apps4flip.com/d/754-beta-testing-test-our-apps-before-they-are-uploaded-to-apps4flip/92) to enter fastboot mode
+- Download [Windows Bundle](https://scottn.us/downloads/flip2.zip)
+- Install mtkdrivers.exe
+- Launch autobooter.exe (the bat file reboots into recovery) to enter fastboot mode
 - Plug in powered off flip phone
 - fastboot flashing unlock
 - fastboot flash boot neutron.img
@@ -33,6 +28,8 @@ This is only slightly modified to allow APK installs. an init.rc is injected tha
 - Dial `*#*#217703#*#*` to bring up list of apps
 - Launch Magisk (stub downloader) and download full version.
 - Launch Magisk (Press down for recent apps) and allow to reboot.
+
+****NOTE****: Sometimes magisk doesn't run every boot. If you have enabled ADB DEBUG and enter `adb shell` you can see if magisk is installed with `adm pm list packages -3`. The expected result is `package:com.topjohnwu.magisk`. If you don't see it, reboot.
 
 To remove write protection on emmc partitions in normal boot run `/vendor/bin/write_protect 0` and reboot. This disables the Power-On protection
 enforced by the bootloader.
