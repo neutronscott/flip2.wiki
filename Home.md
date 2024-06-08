@@ -25,7 +25,7 @@ This is only slightly modified to allow APK installs. an init.rc is injected tha
 <details>
 
 - Download one of the boot img files
-- Open [MTK Meta](https://www.mediafire.com/file/7i5kcbdpnj17vky/MTKMETAUtilityV52.rar) and select "Reboot Fastboot Mode"
+- Use [autobooter](https://forums.apps4flip.com/d/754-beta-testing-test-our-apps-before-they-are-uploaded-to-apps4flip/92) to enter fastboot mode
 - Plug in powered off flip phone
 - fastboot flashing unlock
 - fastboot flash boot neutron.img
