@@ -9,6 +9,7 @@ I'd ask the folks on the App4Flip forum: [Alcatel TCL Flip 2 (T408DL)](https://f
 - boot.img with Magisk: Biden2020prez & EnriqueMcquade
 - Fastboot method & using Magisk's overlay.d: darth
 - First to put it all together: me
+- autobooter: [lionscribe](https://forums.apps4flip.com/d/754/91)
 
 ## Install / files
 - Magisk v25.2 boot.img: https://scottn.us/downloads/neutron.img
