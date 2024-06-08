@@ -32,7 +32,7 @@ This is only slightly modified to allow APK installs. an init.rc is injected tha
 
 ****NOTE****: Sometimes magisk doesn't run every boot. If you have enabled ADB DEBUG and enter `adb shell` you can see if magisk is installed with `adm pm list packages -3`. The expected result is `package:com.topjohnwu.magisk`. If you don't see it, reboot.
 
-To remove write protection on emmc partitions in normal boot, enter `adb shell` execute `su` and select grant on phone. Finally run `/vendor/bin/write_protect 0` and reboot. This disables the Power-On protection enforced by the bootloader.
+To remove write protection on emmc partitions in normal boot, enter `adb shell` execute `su` and select grant on phone. Finally run `/vendor/bin/write_protect 0` and reboot. This disables the Power-On protection enforced by the bootloader. You can then allow Magisk to update itself with the direct-install method.
 </details>
 
 # Fastbootd / Faster Flashing
