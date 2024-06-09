@@ -14,7 +14,7 @@ I'd ask the folks on the App4Flip forum: [Alcatel TCL Flip 2 (T408DL)](https://f
 ## Install / files
 This is only slightly modified to allow APK installs. an init.rc is injected that runs `resetprop -n ro.vendor.tct.endurance true`
 
-- Download [Windows Bundle](https://scottn.us/downloads/flip2-20240608.zip)
+- Download [flip2-20240608.zip](https://scottn.us/downloads/flip2-20240608.zip)
 - Install mtkdrivers.exe
 - Launch autobooter.exe (the bat file reboots into recovery) to enter fastboot mode
 - Plug in powered off flip phone
