@@ -12,14 +12,9 @@ I'd ask the folks on the App4Flip forum: [Alcatel TCL Flip 2 (T408DL)](https://f
 - autobooter: [lionscribe](https://forums.apps4flip.com/d/754/91)
 
 ## Install / files
-- Magisk v25.2 boot.img: https://scottn.us/downloads/neutron.img
-- Bundle of Windows utilities with neutron.img: https://scottn.us/downloads/flip2.zip
-
 This is only slightly modified to allow APK installs. an init.rc is injected that runs `resetprop -n ro.vendor.tct.endurance true`
 
-<details>
-
-- Download [Windows Bundle](https://scottn.us/downloads/flip2.zip)
+- Download [Windows Bundle](https://scottn.us/downloads/flip2-20240608.zip)
 - Install mtkdrivers.exe
 - Launch autobooter.exe (the bat file reboots into recovery) to enter fastboot mode
 - Plug in powered off flip phone
@@ -33,7 +28,6 @@ This is only slightly modified to allow APK installs. an init.rc is injected tha
 ****NOTE****: Sometimes magisk doesn't run every boot. If you have enabled ADB DEBUG and enter `adb shell` you can see if magisk is installed with `adm pm list packages -3`. The expected result is `package:com.topjohnwu.magisk`. If you don't see it, reboot.
 
 To remove write protection on emmc partitions in normal boot, enter `adb shell` execute `su` and select grant on phone. Finally run `/vendor/bin/write_protect 0` and reboot. This disables the Power-On protection enforced by the bootloader. You can then allow Magisk to update itself with the direct-install method.
-</details>
 
 # Fastbootd / Faster Flashing
 
