@@ -1,3 +1,5 @@
+TCL Flip 2 (A408DL, 4058G, 4058L, etc)
+
 # Overview
 
 The vendor framework on the phone prohibits APK installs unless a read-only property (`ro.vendor.tct.endurance`) is set. One way to overcome this is to modify only the boot partition, and have it reset the property. If doing a full ROM install, this could be unnecessary. Thus the minimal way is having Magisk installed on the boot img (Which I want anyway) and have it set that during bootup.
