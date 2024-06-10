@@ -29,28 +29,18 @@ The vendor framework on the phone prohibits APK installs unless a read-only prop
 ## Installation
 - **Windows** Install drivers
 - Open a shell / command prompt window where you've placed the files
-
 - Enter fastboot mode on the phone
-
-  Power off the phone (I remove the battery to be sure)
-  **Windows**: Execute `autobooter.exe`
-  **Linux**: Execute `python3 mtk-bootseq.py FASTBOOT /dev/tty.usbmodem14200`
-  To find the port necessary you could watch `dmesg -w` output while rebooting the phone
-
+  - Power off the phone (I remove the battery to be sure)
+  - **Windows**: Execute `autobooter.exe`
+  - **Linux**: Execute `python3 mtk-bootseq.py FASTBOOT /dev/tty.usbmodem14200`\
+    To find the port necessary you could watch `dmesg -w` output while rebooting the phone
 - Connect phone to USB port
-
 - Unlock the bootloader to allow modified boot partition
-
-  `fastboot flashing unlock`
-
+  - `fastboot flashing unlock`
 - Flash boot partition
-
-  `fastboot flash boot neutron.img`
-
+  - `fastboot flash boot neutron.img`
 - Reboot phone
-
-  `fastboot reboot`
-
+  - `fastboot reboot`
 - Install Magisk
   - Dial `*#*#217703#*#*` to bring up list of apps
   - Select Magisk and allow to download full version.
