@@ -17,7 +17,7 @@ The vendor framework on the phone prohibits APK installs unless a read-only prop
 - Modified boot.img - neutron.img from the latest [flip2 releases](https://github.com/neutronscott/flip2/releases)
 
 **Windows**
-- adb - [minimal adb and fastboot](https://xdaforums.com/t/tool-minimal-adb-and-fastboot-2-9-18.2317790/) or [Android SDK platform-tools](https://developer.android.com/tools/releases/platform-tools)
+- adb - [Android SDK platform-tools](https://developer.android.com/tools/releases/platform-tools)
 - Tool to enter fastboot mode - autobooter.exe from the latest [flip2 releases](https://github.com/neutronscott/flip2/releases)
 - USB Drivers - [mtkdrivers.exe](https://scottn.us/downloads/mtkdrivers.exe)
 
