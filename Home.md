@@ -53,7 +53,7 @@ The vendor framework on the phone prohibits APK installs unless a read-only prop
 
 - Install Magisk
   - Dial `*#*#217703#*#*` to bring up list of apps
-  - Select Magisk (stub downloader) and to allow download full version.
+  - Select Magisk and allow to download full version.
   - Dial `*#*#217703#*#*` again
   - Select Magisk and allow to update and reboot.
 
