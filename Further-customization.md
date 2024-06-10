@@ -10,8 +10,6 @@ Modified recovery image: https://scottn.us/downloads/recovery2.img
 
 Added utilities: su, busybox, e2fsck, tune2fs, dmctl, lpp
 
-## Modify logical partitions in super
-
 Android recovery skips setting up super. For this reason I made [lpp](http://scottn.us/downloads/lpp.zip) which is a modified version of [parse-android-dynparts](https://github.com/tchebb/parse-android-dynparts) to parse the super metadata into dmctl commands (vs dmsetup). You can use it like this:
 
 ```
@@ -38,6 +36,10 @@ Ready made applications such as Macro Droid can enable/disable the included virt
 
 One issue with using an accessibility application to trigger on key presses is that the Android framework intercepts most buttons and they
 cannot be detected. To fix this a Magisk module can be made, or edits to the system partition, to replace the keylayout file to rename keys.
+
+## vMouse module
+
+I made a Linux native app that runs in the background and turns key presses into mouse movements. It's available [here](https://github.com/neutronscott/flip2/releases/tag/v2) as a Magisk module. Copy the zip to the phone, open Magisk, and select modules. Find the zip and see what happens.
 
 ## Remapping keys using Magisk module
 
