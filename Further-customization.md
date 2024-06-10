@@ -1,8 +1,10 @@
 # Fastbootd / Faster Flashing
 
-Fastbootd is available as described in [Moving Fastboot to Userspace](https://source.android.com/docs/core/architecture/bootloader/fastbootd). Untested by myself but I'm told it takes only 2min to flash and is documented to support logical partitions, largely making my recovery modifications obsolete.
+Fastbootd is available as described in [Moving Fastboot to Userspace](https://source.android.com/docs/core/architecture/bootloader/fastbootd). It takes only 2min to flash a 1.5G super.img and supports logical partitions, largely making my recovery modifications obsolete.
 
 Once you enter fastboot, issue a `fastboot reboot fastboot` to be in the linux fastbootd implementation which has a lot more umph!
+
+On Windows you will need the win-usb drivers: [Google USB driver](https://developer.android.com/studio/run/win-usb)
 
 # Recovery Image
 
