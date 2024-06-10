@@ -16,7 +16,7 @@ This is only slightly modified to allow APK installs. an init.rc is injected tha
 - Download neutron.img and autobooter.exe from latest release [flip2 releases](https://github.com/neutronscott/flip2/releases)
 - If you don't have adb/fastboot it's part of a big [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) or try [minimal adb and fastboot](https://xdaforums.com/t/tool-minimal-adb-and-fastboot-2-9-18.2317790/)
 - Download and install [mtkdrivers.exe](https://scottn.us/downloads/mtkdrivers.exe) (wow direct download no ads)
-- Launch autobooter.exe (the bat file reboots into recovery) to enter fastboot mode
+- Launch autobooter.exe to enter fastboot mode
 - Plug in powered off phone
 - `fastboot flashing unlock`
 - `fastboot flash boot neutron.img`
