@@ -1,4 +1,4 @@
-TCL Flip 2 (A408DL, 4058G, 4058L, etc)
+TCL Flip 2 (T408DL, 4058G, 4058L, etc)
 
 # Overview
 
