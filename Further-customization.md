@@ -30,6 +30,12 @@ lrwxrwxrwx 1 root root  15 2022-09-21 06:39 vendor -> /dev/block/dm-1
 # mount /dev/block/mapper/system /mnt/system
 ```
 
+`userdata` is encrypted so without root you can try taking backups of partitions using the following to send directly over adb channel:
+
+```
+adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/mmcblk0p30 2>/dev/null'" > lk.dd
+```
+
 # Virtual mouse toggle & intercepted keys
 
 ## Overview
